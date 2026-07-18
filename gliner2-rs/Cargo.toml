@@ -1,0 +1,33 @@
+[package]
+name = "gliner2"
+version = "0.1.0"
+edition = "2021"
+authors = ["gliner2-rs contributors"]
+description = "Rust port of GLiNER2 (https://github.com/fastino-ai/GLiNER2) — schema-driven entity/classification/relation/JSON extraction, inference only"
+readme = "README.md"
+repository = "https://github.com/velarno/experiments"
+license = "Apache-2.0"
+keywords = ["nlp", "ner", "information-extraction", "candle", "deberta"]
+categories = ["science", "text-processing"]
+
+[dependencies]
+candle-core = "0.11"
+candle-nn = "0.11"
+candle-transformers = "0.11"
+tokenizers = { version = "0.23", default-features = false, features = ["onig"] }
+hf-hub = { version = "0.5", default-features = false, features = ["ureq"] }
+safetensors = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+regex = "1.13"
+thiserror = "2.0"
+
+[dev-dependencies]
+
+[[example]]
+name = "extract_entities"
+path = "examples/extract_entities.rs"
+
+[[example]]
+name = "full_schema"
+path = "examples/full_schema.rs"
